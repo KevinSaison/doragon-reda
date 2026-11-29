@@ -1,46 +1,47 @@
 # Doragon-Rēdā
 
-Assistant personnel qui repère les grilles Loto Foot les plus intéressantes pour
-un budget donné. Il éclaire la décision, **sans promettre de gain**.
+A personal assistant that spots the most promising Loto Foot tickets for a given
+budget. It informs the decision, **without promising any winnings**.
 
-Le programme ne valide aucun jeu : le joueur valide lui-même au point de vente.
-Réservé à un joueur majeur. Joueurs Info Service : 09 74 75 13 13.
+The program never places a bet: players validate their tickets themselves at a
+point of sale. For adults only. Joueurs Info Service (French gambling helpline):
+09 74 75 13 13.
 
-## État
+## Status
 
-Version 0.0.1 en cours : squelette du dépôt. Aucune fonctionnalité pour l'instant.
+Version 0.0.1 in progress: repository skeleton. No features yet.
 
 ## Installation
 
-Prérequis : Git et Ruby 4.0 (4.0.10 recommandé).
+Requirements: Git and Ruby 4.0 (4.0.10 recommended).
 
 ```sh
 bundle install
 ```
 
-## Vérifications
+## Checks
 
 ```sh
 bundle exec rake test      # tests (Minitest)
 bundle exec rake rubocop   # style (RuboCop)
 ```
 
-## Organisation
+## Layout
 
-| Dossier | Contenu |
+| Folder | Contents |
 |---|---|
-| `bin/` | scripts de lancement |
-| `config/` | règles, sources, réglages |
-| `db/migrations/` | migrations Sequel |
-| `docs/` | décisions, sources, guide utilisateur |
-| `lib/doragon_reda/domain/` | listes, matchs, grilles |
-| `lib/doragon_reda/rules/` | mises, rangs, rapports |
-| `lib/doragon_reda/analysis/` | probabilités, valeur, chances par rang |
-| `lib/doragon_reda/collect/` | connecteurs de sources, contrôles |
-| `lib/doragon_reda/storage/` | accès à la base |
-| `lib/doragon_reda/optimize/` | paniers, réducteurs |
-| `lib/doragon_reda/tracking/` | jeu à blanc, bilans |
-| `lib/doragon_reda/budget/` | plafonds et protections |
-| `lib/doragon_reda/web/` | application Sinatra et vues |
-| `sig/` | signatures de types RBS |
+| `bin/` | launch scripts |
+| `config/` | rules, sources, settings |
+| `db/migrations/` | Sequel migrations |
+| `docs/` | decisions, sources, user guide |
+| `lib/doragon_reda/domain/` | lists, matches, tickets |
+| `lib/doragon_reda/rules/` | stakes, ranks, payouts |
+| `lib/doragon_reda/analysis/` | probabilities, value, rank odds |
+| `lib/doragon_reda/collect/` | source connectors, quality checks |
+| `lib/doragon_reda/storage/` | database access |
+| `lib/doragon_reda/optimize/` | portfolios, reducers |
+| `lib/doragon_reda/tracking/` | paper trading, reports |
+| `lib/doragon_reda/budget/` | limits and safeguards |
+| `lib/doragon_reda/web/` | Sinatra app and views |
+| `sig/` | RBS type signatures |
 | `test/` | tests |

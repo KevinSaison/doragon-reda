@@ -1,0 +1,33 @@
+# Secrets: API keys and local credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+config/secrets*.yml
+config/*.local.yml
+
+# Local database, backups and personal data
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+/data/
+/backups/
+
+# Ruby, Bundler and tools
+/.bundle/
+/vendor/bundle/
+/coverage/
+/log/
+/tmp/
+/pkg/
+*.gem
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
