@@ -9,7 +9,9 @@ point of sale. For adults only. Joueurs Info Service (French gambling helpline):
 
 ## Status
 
-Version 0.0.1 in progress: repository skeleton. No features yet.
+Version 0.0.1: repository skeleton. No features yet.
+
+See the [scope](docs/scope.md) and the [decisions](docs/decisions.md).
 
 ## Installation
 
