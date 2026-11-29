@@ -22,9 +22,13 @@ bundle install
 ## Checks
 
 ```sh
+bundle exec rake check     # all checks below (also the default task)
 bundle exec rake test      # tests (Minitest)
 bundle exec rake rubocop   # style (RuboCop)
+bundle exec rake steep     # types (Steep and RBS)
 ```
+
+GitHub Actions runs `rake check` on every pull request and every push to `main`.
 
 ## Layout
 

@@ -11,4 +11,12 @@ end
 
 RuboCop::RakeTask.new(:rubocop)
 
-task default: :test
+desc 'Type-check lib/ against the RBS signatures with Steep'
+task :steep do
+  sh 'bundle', 'exec', 'steep', 'check'
+end
+
+desc 'Run all checks: tests, style and types'
+task check: %i[test rubocop steep]
+
+task default: :check
