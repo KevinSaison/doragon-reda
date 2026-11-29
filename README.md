@@ -1,4 +1,5 @@
-# Doragon-Rēdā
+<img width="2172" height="724" alt="Doragon-Rēdā _ slogan Dragon Radar" src="https://github.com/user-attachments/assets/6964b43f-9252-416e-8eca-31faedbaeeb2" />
+
 
 A personal assistant that spots the most promising Loto Foot tickets for a given
 budget. It informs the decision, **without promising any winnings**.
