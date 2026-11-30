@@ -1,0 +1,6 @@
+module DoragonReda
+  module Domain
+    class ValidationError < StandardError
+    end
+  end
+end

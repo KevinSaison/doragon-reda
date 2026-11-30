@@ -1,0 +1,25 @@
+module DoragonReda
+  module Domain
+    class Format
+      LF7: Format
+
+      LF8: Format
+
+      LF12: Format
+
+      LF15: Format
+
+      ALL: Array[Format]
+
+      attr_reader name: String
+
+      attr_reader match_count: Integer
+
+      private def self.new: (String name, Integer match_count) -> Format
+
+      def initialize: (String name, Integer match_count) -> void
+
+      def to_s: () -> String
+    end
+  end
+end

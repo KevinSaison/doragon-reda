@@ -1,0 +1,5 @@
+module DoragonReda
+  # Immutable models of the game: formats, outcomes, matches, lists and tickets.
+  module Domain
+  end
+end

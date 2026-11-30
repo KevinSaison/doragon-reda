@@ -1,0 +1,17 @@
+module DoragonReda
+  module Domain
+    class MatchList
+      attr_reader format: Format
+
+      attr_reader matches: Array[Match]
+
+      def initialize: (format: Format, matches: Array[Match]) -> void
+
+      private
+
+      def check_match_count: () -> void
+
+      def check_positions: () -> void
+    end
+  end
+end

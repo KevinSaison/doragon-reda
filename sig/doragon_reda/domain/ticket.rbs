@@ -1,0 +1,23 @@
+module DoragonReda
+  module Domain
+    class Ticket
+      attr_reader list: MatchList
+
+      attr_reader picks: Array[Array[Outcome::t]]
+
+      def initialize: (list: MatchList, picks: Array[Array[String]]) -> void
+
+      def simple?: () -> bool
+
+      def multiple?: () -> bool
+
+      def combination_count: () -> Integer
+
+      private
+
+      def check_pick_count: (MatchList list, Array[Array[String]] picks) -> void
+
+      def normalise: (Array[String] pick, Integer position) -> Array[Outcome::t]
+    end
+  end
+end

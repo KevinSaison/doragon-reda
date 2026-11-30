@@ -1,0 +1,15 @@
+module DoragonReda
+  module Domain
+    module Outcome
+      type t = "1" | "N" | "2"
+
+      HOME: "1"
+
+      DRAW: "N"
+
+      AWAY: "2"
+
+      ALL: Array[t]
+    end
+  end
+end

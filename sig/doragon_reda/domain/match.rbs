@@ -1,0 +1,17 @@
+module DoragonReda
+  module Domain
+    class Match
+      attr_reader position: Integer
+
+      attr_reader home_team: String
+
+      attr_reader away_team: String
+
+      def initialize: (position: Integer, home_team: String, away_team: String) -> void
+
+      private
+
+      def team_name: (String name, String side) -> String
+    end
+  end
+end
