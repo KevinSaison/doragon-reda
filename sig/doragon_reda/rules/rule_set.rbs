@@ -1,0 +1,21 @@
+module DoragonReda
+  module Rules
+    class RuleSet
+      @format_rules: Hash[Domain::Format, FormatRules]
+
+      attr_reader version: String
+
+      attr_reader effective_from: Date
+
+      def initialize: (version: String, effective_from: Date, format_rules: Array[FormatRules]) -> void
+
+      def for_format: (Domain::Format format) -> FormatRules
+
+      def in_force_on?: (Date date) -> bool
+
+      private
+
+      def check_formats: (Array[FormatRules] format_rules) -> void
+    end
+  end
+end

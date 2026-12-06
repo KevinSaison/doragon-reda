@@ -1,0 +1,21 @@
+module DoragonReda
+  module Rules
+    class Rank
+      attr_reader correct: Integer
+
+      attr_reader share_percent: Integer
+
+      attr_reader minimum_unit_gain: BigDecimal
+
+      def initialize: (correct: Integer, share_percent: Integer, minimum_unit_gain: BigDecimal) -> void
+
+      private
+
+      def check_correct: () -> void
+
+      def check_share: (Integer share_percent) -> Integer
+
+      def check_gain: (BigDecimal gain) -> BigDecimal
+    end
+  end
+end

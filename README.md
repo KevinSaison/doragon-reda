@@ -10,8 +10,8 @@ point of sale. For adults only. Joueurs Info Service (French gambling helpline):
 
 ## Status
 
-Version 0.0.2 in progress: domain models for lists, matches and tickets. Nothing
-to use yet.
+Version 0.0.2 in progress: domain models for lists, matches and tickets, and
+versioned rule files. Nothing to use yet.
 
 Only full lists are accepted for now (7, 8, 12 or 15 matches).
 

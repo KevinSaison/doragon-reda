@@ -1,0 +1,5 @@
+# Versioned game rules: ranks, shares, minimum gains and guarantees.
+module DoragonReda
+  module Rules
+  end
+end

@@ -1,0 +1,19 @@
+module DoragonReda
+  module Rules
+    class FormatRules
+      attr_reader format: Domain::Format
+
+      attr_reader ranks: Array[Rank]
+
+      attr_reader guarantees: Array[Guarantee]
+
+      def initialize: (format: Domain::Format, ranks: Array[Rank], guarantees: Array[Guarantee]) -> void
+
+      private
+
+      def check_ranks: () -> void
+
+      def check_shares: () -> void
+    end
+  end
+end

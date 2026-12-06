@@ -1,0 +1,6 @@
+module DoragonReda
+  module Rules
+    class RuleError < StandardError
+    end
+  end
+end

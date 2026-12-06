@@ -1,0 +1,21 @@
+module DoragonReda
+  module Rules
+    class Loader
+      DEFAULT_DIRECTORY: String
+
+      attr_reader directory: String
+
+      def initialize: (?directory: String) -> void
+
+      def rule_sets: () -> Array[RuleSet]
+
+      def in_force: (?on: Date) -> RuleSet
+
+      private
+
+      def load_file: (String path) -> RuleSet
+
+      def reject_duplicate: (String label, Array[String] values) -> void
+    end
+  end
+end

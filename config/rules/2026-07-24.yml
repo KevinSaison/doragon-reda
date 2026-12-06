@@ -1,0 +1,75 @@
+# Loto Foot rules, regulation approved on 2026-07-24.
+#
+# Amounts are quoted so that they are read as exact decimals, never as
+# floating-point numbers. Shares are whole percentages of the prize pool.
+# Each rank is identified by the number of correct results it requires.
+
+version: "2026-07-24"
+
+# Assumed to be the approval date. Check the entry-into-force date in the
+# regulation (docs/decisions.md, decision 6).
+effective_from: "2026-07-24"
+
+# Guarantees: minimum first-rank prize for matching lists. A list qualifies with
+# at least `min_matches` matches of any of the listed `competitions`, on the
+# listed `days`. `increment` is added when nobody wins the first rank.
+# European qualifying rounds are excluded, and other jackpots may be announced by
+# notice. Conditions are stored here but not evaluated yet.
+formats:
+  LF7:
+    ranks:
+      - { correct: 7, share_percent: 45, minimum_unit_gain: "1.50" }
+      - { correct: 6, share_percent: 55, minimum_unit_gain: "1" }
+    guarantees:
+      - competitions: [ligue_1]
+        min_matches: 3
+        days: [sunday]
+        start_amount: "100000"
+        increment: "10000"
+
+  LF8:
+    ranks:
+      - { correct: 8, share_percent: 45, minimum_unit_gain: "1.50" }
+      - { correct: 7, share_percent: 55, minimum_unit_gain: "1" }
+    guarantees:
+      - competitions: [ligue_2]
+        min_matches: 5
+        days: [tuesday, friday, saturday]
+        start_amount: "150000"
+        increment: "25000"
+      - competitions: [european_cup_tier_1]
+        min_matches: 5
+        days: [wednesday]
+        start_amount: "150000"
+        increment: "25000"
+
+  LF12:
+    ranks:
+      - { correct: 12, share_percent: 40, minimum_unit_gain: "2" }
+      - { correct: 11, share_percent: 20, minimum_unit_gain: "1.40" }
+      - { correct: 10, share_percent: 20, minimum_unit_gain: "1.20" }
+      - { correct: 9, share_percent: 20, minimum_unit_gain: "1" }
+    guarantees:
+      - competitions: [european_cup_tier_2, european_cup_tier_3]
+        min_matches: 12
+        days: [wednesday, thursday]
+        start_amount: "200000"
+        increment: "50000"
+
+  LF15:
+    ranks:
+      - { correct: 15, share_percent: 40, minimum_unit_gain: "2" }
+      - { correct: 14, share_percent: 20, minimum_unit_gain: "1.40" }
+      - { correct: 13, share_percent: 20, minimum_unit_gain: "1.20" }
+      - { correct: 12, share_percent: 20, minimum_unit_gain: "1" }
+    guarantees:
+      - competitions: [ligue_1]
+        min_matches: 4
+        days: [saturday, sunday]
+        start_amount: "500000"
+        increment: "500000"
+      - competitions: [european_cup_tier_1]
+        min_matches: 10
+        days: [tuesday, wednesday]
+        start_amount: "500000"
+        increment: "100000"

@@ -1,0 +1,29 @@
+module DoragonReda
+  module Rules
+    class Guarantee
+      DAYS: Array[String]
+
+      attr_reader competitions: Array[String]
+
+      attr_reader min_matches: Integer
+
+      attr_reader days: Array[String]
+
+      attr_reader start_amount: BigDecimal
+
+      attr_reader increment: BigDecimal
+
+      def initialize: (competitions: Array[String], min_matches: Integer, days: Array[String], start_amount: BigDecimal, increment: BigDecimal) -> void
+
+      private
+
+      def check_not_empty: [T] (Array[T] values, String name) -> Array[T]
+
+      def check_min_matches: (Integer count) -> Integer
+
+      def check_amount: (BigDecimal amount, String name) -> BigDecimal
+
+      def check_days: (Array[String] days) -> Array[String]
+    end
+  end
+end
