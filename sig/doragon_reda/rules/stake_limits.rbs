@@ -1,0 +1,15 @@
+module DoragonReda
+  module Rules
+    class StakeLimits
+      attr_reader max_multiple_stake: BigDecimal
+
+      attr_reader max_play_stake: BigDecimal?
+
+      def initialize: (max_multiple_stake: BigDecimal, max_play_stake: BigDecimal?) -> void
+
+      private
+
+      def check: (BigDecimal amount, String name) -> BigDecimal
+    end
+  end
+end

@@ -1,0 +1,15 @@
+module DoragonReda
+  module Rules
+    class Combinations
+      attr_reader max_triples_by_doubles: Array[Integer]
+
+      def initialize: (max_triples_by_doubles: Array[Integer]) -> void
+
+      def authorised?: (doubles: Integer, triples: Integer) -> bool
+
+      private
+
+      def check: (Array[Integer] table) -> Array[Integer]
+    end
+  end
+end

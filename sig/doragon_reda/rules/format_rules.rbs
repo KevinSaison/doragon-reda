@@ -7,7 +7,11 @@ module DoragonReda
 
       attr_reader guarantees: Array[Guarantee]
 
-      def initialize: (format: Domain::Format, ranks: Array[Rank], guarantees: Array[Guarantee]) -> void
+      attr_reader combinations: Combinations
+
+      attr_reader stake_limits: StakeLimits
+
+      def initialize: (format: Domain::Format, ranks: Array[Rank], guarantees: Array[Guarantee], combinations: Combinations, stake_limits: StakeLimits) -> void
 
       private
 

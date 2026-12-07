@@ -70,6 +70,20 @@ class RuleFileErrorsTest < Minitest::Test
     assert_rule_error data, 'LF7 rank 1 minimum_unit_gain: expected an amount in quotes such as "1.50", got 1.5'
   end
 
+  def test_rejects_a_combination_count_that_is_not_a_number
+    data = rule_hash
+    data['formats']['LF7']['max_triples_by_doubles'] = [3, '2']
+
+    assert_rule_error data, 'LF7 max_triples_by_doubles: expected a whole number, got "2"'
+  end
+
+  def test_rejects_a_play_limit_that_is_not_quoted
+    data = rule_hash
+    data['formats']['LF15']['max_play_stake'] = 4000
+
+    assert_rule_error data, 'LF15 max_play_stake: expected an amount in quotes such as "1.50", got 4000'
+  end
+
   def test_rejects_a_text_that_is_not_a_number
     data = rule_hash
     data['formats']['LF7']['ranks'][0]['share_percent'] = '50'

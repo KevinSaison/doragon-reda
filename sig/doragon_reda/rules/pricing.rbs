@@ -1,0 +1,25 @@
+module DoragonReda
+  module Rules
+    class Pricing
+      @rule_set: RuleSet
+
+      def initialize: (RuleSet rule_set) -> void
+
+      def ticket_stake: (Domain::Ticket ticket) -> BigDecimal
+
+      def play_stake: (Array[Domain::Ticket] tickets) -> BigDecimal
+
+      private
+
+      def check_combination: (Domain::Ticket ticket, FormatRules rules) -> void
+
+      def check_multiple_stake: (FormatRules rules, BigDecimal stake) -> void
+
+      def play_format: (Array[Domain::Ticket] tickets) -> Domain::Format
+
+      def check_play_stake: (Domain::Format format, BigDecimal total) -> void
+
+      def euros: (BigDecimal amount) -> String
+    end
+  end
+end

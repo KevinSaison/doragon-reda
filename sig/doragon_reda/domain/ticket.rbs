@@ -11,6 +11,10 @@ module DoragonReda
 
       def multiple?: () -> bool
 
+      def double_count: () -> Integer
+
+      def triple_count: () -> Integer
+
       def combination_count: () -> Integer
 
       private

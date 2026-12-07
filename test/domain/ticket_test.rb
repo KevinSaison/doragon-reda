@@ -23,6 +23,15 @@ class TicketTest < Minitest::Test
     assert_equal 12, ticket.combination_count
   end
 
+  def test_counts_doubles_and_triples
+    ticket = build_ticket([%w[1 N], %w[1 N 2], %w[2], %w[1 2], %w[1 N 2], %w[N], %w[2]])
+
+    assert_equal 2, ticket.double_count
+    assert_equal 2, ticket.triple_count
+    assert_equal 0, build_ticket(SIMPLE_PICKS).double_count
+    assert_equal 0, build_ticket(SIMPLE_PICKS).triple_count
+  end
+
   def test_stores_outcomes_in_ticket_order
     ticket = build_ticket([%w[2 N 1], %w[2 1], *SIMPLE_PICKS.drop(2)])
 

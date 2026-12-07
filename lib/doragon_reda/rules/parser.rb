@@ -4,14 +4,14 @@ module DoragonReda
   module Rules
     # Turns the content of a rule file, as read from YAML, into a RuleSet.
     #
-    # Checking is strict: a missing, unknown or wrongly typed field is an error,
-    # because a silent mistake in a rule would corrupt every payout.
+    # Checking is strict: every field is required and none may be unknown.
     class Parser
-      ROOT_KEYS = %w[version effective_from formats].freeze
-      FORMAT_KEYS = %w[ranks guarantees].freeze
+      include FieldReader
+
+      ROOT_KEYS = %w[version effective_from simple_stake formats].freeze
+      FORMAT_KEYS = %w[ranks guarantees max_triples_by_doubles max_multiple_stake max_play_stake].freeze
       RANK_KEYS = %w[correct share_percent minimum_unit_gain].freeze
       GUARANTEE_KEYS = %w[competitions min_matches days start_amount increment].freeze
-      DATE_PATTERN = /\A\d{4}-\d{2}-\d{2}\z/
 
       def parse(data)
         root = fields(data, ROOT_KEYS, 'rule file')
@@ -19,6 +19,7 @@ module DoragonReda
         RuleSet.new(
           version: text(root['version'], 'version'),
           effective_from: date(root['effective_from'], 'effective_from'),
+          simple_stake: amount(root['simple_stake'], 'simple_stake'),
           format_rules: formats.map { |name, body| format_rules(name, body) }
         )
       end
@@ -30,7 +31,13 @@ module DoragonReda
         raise RuleError, "unknown format #{name.inspect}" unless format
 
         data = fields(body, FORMAT_KEYS, name)
-        FormatRules.new(format:, ranks: ranks(data['ranks'], name), guarantees: guarantees(data['guarantees'], name))
+        FormatRules.new(
+          format:,
+          ranks: ranks(data['ranks'], name),
+          guarantees: guarantees(data['guarantees'], name),
+          combinations: combinations(data, name),
+          stake_limits: stake_limits(data, name)
+        )
       end
 
       def ranks(value, name)
@@ -66,57 +73,16 @@ module DoragonReda
         )
       end
 
-      # Checks that +value+ is a mapping holding exactly +keys+ (any keys if nil).
-      def fields(value, keys, context)
-        raise RuleError, "#{context}: expected a mapping" unless value.is_a?(Hash)
-        return value if keys.nil?
-
-        missing = keys - value.keys
-        raise RuleError, "#{context}: missing #{missing.join(', ')}" unless missing.empty?
-
-        unknown = value.keys - keys
-        raise RuleError, "#{context}: unknown #{unknown.join(', ')}" unless unknown.empty?
-
-        value
+      def combinations(data, name)
+        table = whole_numbers(data['max_triples_by_doubles'], "#{name} max_triples_by_doubles")
+        Combinations.new(max_triples_by_doubles: table)
       end
 
-      def list(value, context)
-        return value if value.is_a?(Array)
-
-        raise RuleError, "#{context}: expected a list"
-      end
-
-      def words(value, context)
-        list(value, context).map { |item| text(item, context) }
-      end
-
-      def text(value, context)
-        return value if value.is_a?(String) && !value.strip.empty?
-
-        raise RuleError, "#{context}: expected text, got #{value.inspect}"
-      end
-
-      def whole_number(value, context)
-        return value if value.is_a?(Integer)
-
-        raise RuleError, "#{context}: expected a whole number, got #{value.inspect}"
-      end
-
-      # Amounts must be quoted in YAML: unquoted, they would be read as Float.
-      def amount(value, context)
-        decimal = value.is_a?(String) ? BigDecimal(value, exception: false) : nil
-        return decimal if decimal&.finite?
-
-        raise RuleError, "#{context}: expected an amount in quotes such as \"1.50\", got #{value.inspect}"
-      end
-
-      def date(value, context)
-        string = text(value, context)
-        raise RuleError, "#{context}: expected YYYY-MM-DD, got #{value.inspect}" unless DATE_PATTERN.match?(string)
-
-        Date.iso8601(string)
-      rescue ArgumentError
-        raise RuleError, "#{context}: invalid date #{value.inspect}"
+      def stake_limits(data, name)
+        StakeLimits.new(
+          max_multiple_stake: amount(data['max_multiple_stake'], "#{name} max_multiple_stake"),
+          max_play_stake: optional_amount(data['max_play_stake'], "#{name} max_play_stake")
+        )
       end
     end
   end

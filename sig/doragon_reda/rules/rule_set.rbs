@@ -7,7 +7,9 @@ module DoragonReda
 
       attr_reader effective_from: Date
 
-      def initialize: (version: String, effective_from: Date, format_rules: Array[FormatRules]) -> void
+      attr_reader simple_stake: BigDecimal
+
+      def initialize: (version: String, effective_from: Date, simple_stake: BigDecimal, format_rules: Array[FormatRules]) -> void
 
       def for_format: (Domain::Format format) -> FormatRules
 
@@ -16,6 +18,8 @@ module DoragonReda
       private
 
       def check_formats: (Array[FormatRules] format_rules) -> void
+
+      def check_stake: (BigDecimal stake) -> BigDecimal
     end
   end
 end

@@ -1,6 +1,8 @@
 module DoragonReda
   module Rules
     class Parser
+      include FieldReader
+
       ROOT_KEYS: Array[String]
 
       FORMAT_KEYS: Array[String]
@@ -8,8 +10,6 @@ module DoragonReda
       RANK_KEYS: Array[String]
 
       GUARANTEE_KEYS: Array[String]
-
-      DATE_PATTERN: Regexp
 
       def parse: (untyped data) -> RuleSet
 
@@ -27,19 +27,9 @@ module DoragonReda
 
       def guarantee: (untyped value, String context) -> Guarantee
 
-      def fields: (untyped value, Array[String]? keys, String context) -> Hash[untyped, untyped]
+      def combinations: (Hash[untyped, untyped] data, String name) -> Combinations
 
-      def list: (untyped value, String context) -> Array[untyped]
-
-      def words: (untyped value, String context) -> Array[String]
-
-      def text: (untyped value, String context) -> String
-
-      def whole_number: (untyped value, String context) -> Integer
-
-      def amount: (untyped value, String context) -> BigDecimal
-
-      def date: (untyped value, String context) -> Date
+      def stake_limits: (Hash[untyped, untyped] data, String name) -> StakeLimits
     end
   end
 end

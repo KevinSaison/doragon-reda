@@ -13,6 +13,16 @@ class RuleSetTest < Minitest::Test
     assert_predicate rule_set, :frozen?
   end
 
+  def test_keeps_the_simple_stake
+    assert_equal BigDecimal('1.5'), build_rule_set(simple_stake: BigDecimal('1.50')).simple_stake
+  end
+
+  def test_rejects_a_simple_stake_that_is_not_positive
+    error = assert_raises(Rules::RuleError) { build_rule_set(simple_stake: BigDecimal('0')) }
+
+    assert_equal 'simple stake must be positive, got 0.0', error.message
+  end
+
   def test_finds_the_rules_of_each_format
     rule_set = build_rule_set
 

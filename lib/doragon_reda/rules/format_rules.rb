@@ -2,17 +2,20 @@
 
 module DoragonReda
   module Rules
-    # The ranks and guarantees of one format.
+    # The rules of one format: ranks, guarantees, authorised combinations of
+    # doubles and triples, and maximum stakes.
     #
     # Ranks run from the full list downwards, one correct result less each time,
     # and their shares add up to 100 %.
     class FormatRules
-      attr_reader :format, :ranks, :guarantees
+      attr_reader :format, :ranks, :guarantees, :combinations, :stake_limits
 
-      def initialize(format:, ranks:, guarantees:)
+      def initialize(format:, ranks:, guarantees:, combinations:, stake_limits:)
         @format = format
         @ranks = ranks.dup.freeze
         @guarantees = guarantees.dup.freeze
+        @combinations = combinations
+        @stake_limits = stake_limits
         check_ranks
         check_shares
         freeze

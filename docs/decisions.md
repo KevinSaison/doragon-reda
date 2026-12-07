@@ -10,6 +10,9 @@
 | 6 | 2026-12-06 | Effective date | 2026-07-24, assumed equal to the approval date; to check |
 | 7 | 2026-12-06 | Rule value types | Amounts as quoted decimals, shares as whole percentages |
 | 8 | 2026-12-06 | Guarantee conditions | Stored as structured data, not evaluated yet |
+| 9 | 2026-12-06 | Authorised combinations | Explicit table per format, cross-checked against the maximum stake |
+| 10 | 2026-12-06 | LF12 row, 4 doubles | 2 triples; to verify in the regulation |
+| 11 | 2026-12-06 | Play stake | The 4,000 euro limit applies to tickets validated together, 15-match format only |
 
 ## 1. Target OS: Linux
 
@@ -56,17 +59,17 @@ not after that date. No version in force on that date is an error, and two files
 sharing a version or an effective date are refused. The loader and its strict
 checks are in `lib/doragon_reda/rules/`.
 
-This commit stores only ranks, shares, minimum unit gains and guarantees. Other
-rule values are added by the commit that uses them, with its tests: the 1 € stake
-and the maximum stake of multiple tickets (#006), the cancellation thresholds
-(#008), the 70 % payout rate and rounding (#009).
+Rule values are added by the commit that uses them, with its tests. Commit #005
+stored ranks, shares, minimum unit gains and guarantees; commit #006 added the
+simple stake, the authorised combinations and the maximum stakes. Still to come:
+the cancellation thresholds (#008) and the 70 % payout rate and rounding (#009).
 
 ## 6. Effective date
 
 The version `2026-07-24` takes effect on 2026-07-24, the date the regulation was
-approved. The requirements document gives only that date, so the real
-entry-into-force date must still be checked against the regulation. If it differs,
-change `effective_from` in the file.
+approved. The regulation text (ANJ decision 2026-PR-087, last modified on
+2026-06-08) states no entry-into-force date, so this stays an assumption. If the
+real date differs, change `effective_from` in the file.
 
 ## 7. Rule value types
 
@@ -89,3 +92,35 @@ The requirements document gives the days as "closing on Sunday" for LF7 and as a
 bare list of days for the other lines. They are stored as `days` and assumed to
 be closing days; to check against the regulation. European qualifying rounds are
 excluded, and other jackpots may be announced by notice.
+
+## 9. Authorised combinations
+
+The requirements document does not list the authorised doubles and triples; they
+come from the regulation (articles 5.2.6 to 5.2.13). Each format stores, for 0, 1,
+2... doubles, the most triples allowed (`max_triples_by_doubles`). More doubles
+than entries are not authorised.
+
+A test checks that a combination is authorised exactly when its cost
+(2^doubles x 3^triples simple tickets) is within the maximum stake of the format.
+It holds for the table of every format, and it would catch a misread cell.
+
+The simple stake is 1 euro; the maximum stake of a multiple ticket is 27 (LF7),
+36 (LF8), 324 (LF12) and 768 euros (LF15).
+
+## 10. LF12 row for 4 doubles
+
+The table was read from the regulation without the bold marks that show allowed
+cells. For LF12 with 4 doubles the reading gave 3 triples, which would cost 432
+euros, above the 324 euro maximum. The file uses 2 triples. The LF7, LF8 and LF12
+rows, and this cell in particular, are to verify against articles 5.2.6 to 5.2.9;
+LF15 was also matched with a second source (Pronosoft stake table).
+
+## 11. Play stake
+
+Article 7.5 of the regulation rejects a play above 4,000 euros for the 15-match
+format. It is modelled as the total stake of tickets of one format priced
+together (`Rules::Pricing#play_stake`): exactly 4,000 euros is accepted, more is
+refused. The regulation sets no such limit for the other formats, stored as
+`max_play_stake: null`.
+
+Budget limits (roadmap commit #017) are separate and also apply.

@@ -6,10 +6,24 @@
 
 version: "2026-07-24"
 
-# Assumed to be the approval date. Check the entry-into-force date in the
-# regulation (docs/decisions.md, decision 6).
+# Assumed to be the approval date. The regulation text states no entry-into-force
+# date (docs/decisions.md, decision 6).
 effective_from: "2026-07-24"
 
+# Stake of a simple ticket, in euros. A multiple ticket costs this amount times
+# the number of simple tickets it covers (regulation, articles 5.1.3 and 7).
+simple_stake: "1"
+
+# Per format:
+# - ranks and guarantees, see below.
+# - max_triples_by_doubles: authorised combinations of doubles and triples. Entry
+#   n is the most triples allowed with n doubles; more doubles than entries are
+#   not authorised (regulation, articles 5.2.6 to 5.2.13).
+# - max_multiple_stake: maximum stake of one multiple ticket (article 7).
+# - max_play_stake: maximum stake of a play, that is of the tickets validated
+#   together, or null when the regulation sets none (article 7.5: 4,000 euros for
+#   the 15-match format only).
+#
 # Guarantees: minimum first-rank prize for matching lists. A list qualifies with
 # at least `min_matches` matches of any of the listed `competitions`, on the
 # listed `days`. `increment` is added when nobody wins the first rank.
@@ -26,6 +40,9 @@ formats:
         days: [sunday]
         start_amount: "100000"
         increment: "10000"
+    max_triples_by_doubles: [3, 2, 1, 1, 0]
+    max_multiple_stake: "27"
+    max_play_stake: null
 
   LF8:
     ranks:
@@ -42,6 +59,9 @@ formats:
         days: [wednesday]
         start_amount: "150000"
         increment: "25000"
+    max_triples_by_doubles: [3, 2, 2, 1, 0, 0]
+    max_multiple_stake: "36"
+    max_play_stake: null
 
   LF12:
     ranks:
@@ -55,6 +75,11 @@ formats:
         days: [wednesday, thursday]
         start_amount: "200000"
         increment: "50000"
+    # The entry for 4 doubles is 2: a first reading gave 3, which would cost 432
+    # euros, above the 324 euro maximum. To check in the regulation (decision 10).
+    max_triples_by_doubles: [5, 4, 4, 3, 2, 2, 1, 0, 0]
+    max_multiple_stake: "324"
+    max_play_stake: null
 
   LF15:
     ranks:
@@ -73,3 +98,6 @@ formats:
         days: [tuesday, wednesday]
         start_amount: "500000"
         increment: "100000"
+    max_triples_by_doubles: [6, 5, 4, 4, 3, 2, 2, 1, 1, 0]
+    max_multiple_stake: "768"
+    max_play_stake: "4000"

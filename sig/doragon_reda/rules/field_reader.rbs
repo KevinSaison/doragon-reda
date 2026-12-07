@@ -1,0 +1,27 @@
+module DoragonReda
+  module Rules
+    module FieldReader
+      DATE_PATTERN: Regexp
+
+      private
+
+      def fields: (untyped value, Array[String]? keys, String context) -> Hash[untyped, untyped]
+
+      def list: (untyped value, String context) -> Array[untyped]
+
+      def words: (untyped value, String context) -> Array[String]
+
+      def whole_numbers: (untyped value, String context) -> Array[Integer]
+
+      def text: (untyped value, String context) -> String
+
+      def whole_number: (untyped value, String context) -> Integer
+
+      def amount: (untyped value, String context) -> BigDecimal
+
+      def optional_amount: (untyped value, String context) -> BigDecimal?
+
+      def date: (untyped value, String context) -> Date
+    end
+  end
+end

@@ -27,6 +27,16 @@ module DoragonReda
         !simple?
       end
 
+      # Number of matches with two outcomes.
+      def double_count
+        picks.count { |pick| pick.size == 2 }
+      end
+
+      # Number of matches with three outcomes.
+      def triple_count
+        picks.count { |pick| pick.size == 3 }
+      end
+
       # Number of simple tickets covered by this ticket.
       def combination_count
         picks.reduce(1) { |count, pick| count * pick.size }
